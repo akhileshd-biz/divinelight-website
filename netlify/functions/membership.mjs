@@ -2,6 +2,7 @@ import { getStore } from '@netlify/blobs';
 import { divineLightDetails, relaxDetails } from '../../portal/lesson-details.js';
 import { getMember, sameOrigin } from '../lib/member-session.mjs';
 import Stripe from 'stripe';
+import { rememberPaidAccess } from '../lib/paid-access.mjs';
 
 export const config = { path: '/api/membership' };
 
@@ -100,6 +101,8 @@ export default async function membership(request) {
     }
 
     if (request.method === 'GET') {
+      // Keep the /media/Paid/ lock in step with what this page shows.
+      await rememberPaidAccess(user, active || ownsLibrary);
       const completed = active ? await Promise.all(lessons.map(async ({ id }) =>
         (await progress.get(`${userKey}/${id}`)) === 'complete' ? id : null)) : [];
       return json({ email: user.email, active, hasBilling, billingReady: true, lessons: active ? lessons : [], completed: completed.filter(Boolean),

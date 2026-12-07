@@ -93,6 +93,16 @@
   });
   audio.addEventListener('error', function () {
     player.classList.add('is-unavailable');
+    if (/\/media\/Paid\//.test(audio.currentSrc || audio.src)) {
+      // Long versions are locked to members (the server answers 403 to everyone else).
+      msg.textContent = 'The long version is for members. ';
+      var join = document.createElement('a');
+      join.href = '/members';
+      join.textContent = 'Join or sign in to listen';
+      msg.appendChild(join);
+      if (download) download.hidden = true;
+      return;
+    }
     msg.textContent = 'This recording is not available here yet. Please check back soon.';
   });
 
@@ -127,6 +137,7 @@
       key = 'dl-lib-pos:' + b.getAttribute('data-version-id');
       player.classList.remove('is-unavailable');
       msg.textContent = '';
+      if (download) download.hidden = false;
       audio.src = b.getAttribute('data-version-src');
       audio.load();
       dur.textContent = b.getAttribute('data-version-dur') || '0:00';
