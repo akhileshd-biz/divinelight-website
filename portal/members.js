@@ -126,6 +126,28 @@ function showLesson(lesson) {
   byId('lesson-title').focus();
 }
 
+function renderMemberAudio() {
+  const items = account.memberAudio || [];
+  byId('member-audio').hidden = !items.length;
+  byId('member-audio-list').replaceChildren(...items.map(item => {
+    const row = element('li', 'download-item member-audio-item');
+    const info = element('div', 'member-audio-info');
+    info.append(element('span', 'download-title', item.title), element('span', 'member-audio-meta', `${item.minutes} min · ${item.size}`));
+    const audio = element('audio', 'member-audio-player');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.src = item.file;
+    audio.setAttribute('aria-label', `Play ${item.title}, full length`);
+    const link = element('a', 'cta download-btn', 'Download');
+    link.href = item.file;
+    link.setAttribute('download', item.name);
+    link.setAttribute('aria-label', `Download ${item.title}, full length (${item.size})`);
+    info.append(audio);
+    row.append(info, link);
+    return row;
+  }));
+}
+
 function renderLibraryOffer() {
   const owns = Boolean(account.ownsLibrary);
   byId('library-offer').hidden = demo || owns || !account.libraryForSale;
@@ -166,6 +188,7 @@ async function openAccount() {
   }
   byId('billing').textContent = account.hasBilling ? 'Manage membership' : 'Join membership';
   renderLibraryOffer();
+  renderMemberAudio();
   renderCards();
 }
 

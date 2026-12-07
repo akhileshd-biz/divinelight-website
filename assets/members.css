@@ -313,3 +313,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+/* Full-length meditations (members and library owners) */
+.member-audio-info{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.member-audio-meta{color:var(--muted);font-size:14px}
+.member-audio-player{width:100%;max-width:520px;height:40px}

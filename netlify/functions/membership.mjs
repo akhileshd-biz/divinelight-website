@@ -15,6 +15,12 @@ const lessons = [
   { id: 'sleep', title: 'Sleep', ...relaxDetails },
 ];
 
+// Full-length recordings in /media/Paid/, shown in the members area to members and library owners.
+const memberAudio = [
+  { id: "i-am-enough-long", title: "I am worthy, I am enough", minutes: 28, file: "/media/Paid/i-am-enough-long.mp3", name: "Divine-Light-I-Am-Enough-Long.mp3", size: "40 MB" },
+  { id: "building-patience-long", title: "Building patience", minutes: 30, file: "/media/Paid/building-patience-long.mp3", name: "Divine-Light-Building-Patience-Long.mp3", size: "42 MB" },
+];
+
 // Files a one-time library buyer can download. Add new recordings here.
 const downloads = [
   { id: "relax", title: "Relax", file: "/media/relax.mp3", name: "Divine-Light-Relax.mp3", size: "33 MB" },
@@ -106,7 +112,8 @@ export default async function membership(request) {
       const completed = active ? await Promise.all(lessons.map(async ({ id }) =>
         (await progress.get(`${userKey}/${id}`)) === 'complete' ? id : null)) : [];
       return json({ email: user.email, active, hasBilling, billingReady: true, lessons: active ? lessons : [], completed: completed.filter(Boolean),
-        libraryForSale: Boolean(libraryPrice), ownsLibrary, downloads: ownsLibrary ? downloads : [] });
+        libraryForSale: Boolean(libraryPrice), ownsLibrary, downloads: ownsLibrary ? downloads : [],
+        memberAudio: active || ownsLibrary ? memberAudio : [] });
     }
 
     if (body?.action === 'complete' && lessons.some(lesson => lesson.id === body.lesson) && typeof body.complete === 'boolean') {
