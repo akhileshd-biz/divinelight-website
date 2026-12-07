@@ -16,9 +16,11 @@ const lessons = [
 
 // Files a one-time library buyer can download. Add new recordings here.
 const downloads = [
-  { id: "relax", title: "Relax", file: "/media/relax.mp3", name: "Divine-Light-Relax.mp3", size: "44 MB" },
-  { id: "i-am-enough-short", title: "I am worthy, I am enough (short)", file: "/media/i-am-enough-short.mp3", name: "Divine-Light-I-Am-Enough-Short.mp3", size: "18 MB" },
-  { id: "i-am-enough-long", title: "I am worthy, I am enough (long)", file: "/media/i-am-enough-long.mp3", name: "Divine-Light-I-Am-Enough-Long.mp3", size: "40 MB" },
+  { id: "relax", title: "Relax", file: "/media/relax.mp3", name: "Divine-Light-Relax.mp3", size: "33 MB" },
+  { id: "i-am-enough-short", title: "I am worthy, I am enough (short)", file: "/media/Free/i-am-enough-short.mp3", name: "Divine-Light-I-Am-Enough-Short.mp3", size: "18 MB" },
+  { id: "i-am-enough-long", title: "I am worthy, I am enough (long)", file: "/media/Paid/i-am-enough-long.mp3", name: "Divine-Light-I-Am-Enough-Long.mp3", size: "40 MB" },
+  { id: "building-patience-short", title: "Building patience (short)", file: "/media/Free/building-patience-short.mp3", name: "Divine-Light-Building-Patience-Short.mp3", size: "15 MB" },
+  { id: "building-patience-long", title: "Building patience (long)", file: "/media/Paid/building-patience-long.mp3", name: "Divine-Light-Building-Patience-Long.mp3", size: "42 MB" },
 ];
 
 export function isLibraryPurchase(session, libraryPrice) {

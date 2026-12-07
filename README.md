@@ -19,7 +19,8 @@ This is a plain HTML and CSS site. It has no build step, framework or packages.
 | `library.html` | The meditation and course library (browse, filter) |
 | `library-relax.html` | Lesson page for the "Relax" meditation, with the audio player |
 | `assets/library.css`, `assets/library.js` | Library styles, filters and the audio player |
-| `media/` | Local copy of library audio for previews. Ignored by Git. |
+| `media/` | Library audio. `media/Free/` holds short versions, `media/Paid/` long versions, plus `relax.mp3`. All are public on the site; "Paid" is only how the files are grouped. |
+| `raw audio files/` | Original recordings before editing. Ignored by Git. |
 | `scripts/build.sh`, `netlify.toml` | Netlify build: copies only website files, then downloads the audio |
 | `scripts/audio-sources.txt` | Which audio files to download from Google Drive at build time |
 | `sitemap.xml`, `robots.txt` | For search engines |
@@ -35,9 +36,9 @@ This is a plain HTML and CSS site. It has no build step, framework or packages.
 ## Library audio
 
 - Library audio is **free and public** (Akhilesh decided this on 2026-11-17). It is served from `/media/` on the website.
-- Audio files are too large for Git. At each build, Netlify downloads them from Google Drive, using the list in `scripts/audio-sources.txt`. Each Drive file must be shared as "Anyone with the link can view".
-- To add a new recording: share it in Drive that way, then add a line with its file name and Drive file id to `scripts/audio-sources.txt`.
-- For local previews, put a copy in `media/`.
+- Edited MP3s are committed to Git (each must stay under 100 MB): short versions in `media/Free/`, long versions in `media/Paid/`, and `media/relax.mp3`.
+- To add a new recording: put the raw file in `raw audio files/`, make the edited MP3 (soft reverb, even volume at about -20 LUFS), save it in `media/Free/` or `media/Paid/`, then add a lesson page, a Library card, a `downloads` entry in `netlify/functions/membership.mjs` and a sitemap line.
+- `scripts/audio-sources.txt` can still fetch a file from Google Drive at build time if it is missing from `media/`. Each Drive file must be shared as "Anyone with the link can view".
 - If the file is missing, the player says the recording is not available yet.
 
 ## Previewing and publishing (automatic)

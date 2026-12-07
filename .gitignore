@@ -2,8 +2,14 @@
 .DS_Store
 .claude
 media/*
-!media/i-am-enough-short.mp3
-!media/i-am-enough-long.mp3
+!media/relax.mp3
+!media/Free/
+media/Free/*
+!media/Free/*.mp3
+!media/Paid/
+media/Paid/*
+!media/Paid/*.mp3
+raw audio files/
 node_modules/
 site-deploy/
 _site
