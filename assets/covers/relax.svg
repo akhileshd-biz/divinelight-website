@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <!-- Relax: a still, moonlit lake. Calm water for a calm body. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F3653"/><stop offset="1" stop-color="#7C6884"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4D6B"/><stop offset="1" stop-color="#2F2940"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F4E6C8" stop-opacity=".55"/><stop offset="1" stop-color="#F4E6C8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="200" cy="104" r="70" fill="url(#glow)"/>
+  <circle cx="200" cy="104" r="26" fill="#F4E6C8"/>
+  <g fill="#F4E6C8" opacity=".7"><circle cx="72" cy="52" r="1.6"/><circle cx="118" cy="88" r="1.1"/><circle cx="318" cy="46" r="1.4"/><circle cx="350" cy="102" r="1"/><circle cx="262" cy="34" r="1"/><circle cx="40" cy="120" r="1"/></g>
+  <path d="M0 186 C60 160 110 168 150 178 C190 188 220 166 270 162 C320 158 360 172 400 180 L400 196 L0 196 Z" fill="#4E425F"/>
+  <path d="M0 192 C80 178 140 184 200 190 C260 196 330 180 400 188 L400 198 L0 198 Z" fill="#43395A"/>
+  <rect y="196" width="400" height="104" fill="url(#water)"/>
+  <g stroke="#F4E6C8" stroke-linecap="round" fill="none">
+    <path d="M176 214h48" stroke-width="3" opacity=".75"/>
+    <path d="M182 228h36" stroke-width="2.6" opacity=".6"/>
+    <path d="M188 242h24" stroke-width="2.2" opacity=".45"/>
+    <path d="M193 256h14" stroke-width="2" opacity=".3"/>
+  </g>
+  <g stroke="#B9A9C6" stroke-width="1.2" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M40 232 q30 -6 60 0"/><path d="M300 222 q30 -6 60 0"/><path d="M70 272 q40 -7 80 0"/><path d="M260 266 q40 -7 80 0"/>
+  </g>
+</svg>
