@@ -522,3 +522,16 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
   .dl-pop-body { padding: 24px 22px 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .dl-pop-card { animation: none; } }
+
+/* Footer: the closing quote on every page, then the links. No small print. */
+.site-footer.compact-footer::before, .members-body .member-footer::before {
+  content: "“Walk toward your divine light, one step at a time.”";
+  font: italic 400 clamp(1.25rem, 3vw, 1.75rem)/1.35 'Newsreader', Georgia, serif;
+  letter-spacing: normal;
+  color: #F4E6C8;
+  max-width: 44ch;
+  margin-bottom: 8px;
+}
+.site-footer.compact-footer::after, .members-body .member-footer::after { content: none; }
+.compact-footer .footer-location { display: none; }
+.site-footer.compact-footer, .members-body .member-footer { padding-top: clamp(40px, 6vw, 60px); }

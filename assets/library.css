@@ -200,3 +200,4 @@ a.lib-card:hover .lib-card-title{color:var(--rose-deep);}
 .lib-cover--release { background: #57294A; }
 .lib-cover--release::before, .lib-cover--release::after { border-color: #F2D2B6; }
 .lib-card.is-soon .lib-cover { filter: none; }
+.lib-reflection { display: none; }
