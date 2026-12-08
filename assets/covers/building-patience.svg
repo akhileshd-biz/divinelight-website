@@ -1,30 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-  <!-- Building patience: bamboo growing in its own time beside a still pond, the sun rising slowly. -->
+  <!-- Building patience: bamboo growing in its own time beside a still pond, the sun setting slowly. Same dusk palette as Relax and I am enough. -->
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DDEC"/><stop offset="1" stop-color="#F6E6D6"/></linearGradient>
-    <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFC3DC"/><stop offset="1" stop-color="#B7A8C8"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3E5A"/><stop offset=".75" stop-color="#9A7889"/><stop offset="1" stop-color="#C79A92"/></linearGradient>
+    <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5C7A"/><stop offset="1" stop-color="#3F3550"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F4E6C8" stop-opacity=".5"/><stop offset="1" stop-color="#F4E6C8" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="400" height="300" fill="url(#sky)"/>
-  <circle cx="250" cy="196" r="40" fill="#F2CB8C" opacity=".9"/>
-  <path d="M0 196 C90 184 160 190 230 192 C300 194 350 186 400 190 L400 300 L0 300 Z" fill="#D9CDB8"/>
-  <ellipse cx="250" cy="236" rx="130" ry="30" fill="url(#pond)"/>
-  <path d="M220 222 h60" stroke="#F2CB8C" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-  <path d="M232 232 h36" stroke="#F2CB8C" stroke-width="2.4" stroke-linecap="round" opacity=".4"/>
-  <ellipse cx="300" cy="246" rx="22" ry="5" fill="none" stroke="#F6EEF5" stroke-width="1.3" opacity=".8"/>
-  <ellipse cx="300" cy="246" rx="38" ry="9" fill="none" stroke="#F6EEF5" stroke-width="1" opacity=".45"/>
+  <circle cx="262" cy="188" r="80" fill="url(#glow)"/>
+  <circle cx="262" cy="192" r="34" fill="#F4D9A8"/>
+  <path d="M0 196 C90 184 160 190 230 192 C300 194 350 186 400 190 L400 300 L0 300 Z" fill="#54465F"/>
+  <ellipse cx="262" cy="236" rx="128" ry="28" fill="url(#pond)"/>
+  <g stroke="#F4E6C8" stroke-linecap="round" fill="none">
+    <path d="M234 222 h56" stroke-width="3" opacity=".6"/>
+    <path d="M246 233 h32" stroke-width="2.4" opacity=".4"/>
+  </g>
+  <ellipse cx="318" cy="248" rx="20" ry="4.5" fill="none" stroke="#B9A9C6" stroke-width="1.2" opacity=".6"/>
+  <ellipse cx="318" cy="248" rx="34" ry="8" fill="none" stroke="#B9A9C6" stroke-width="1" opacity=".35"/>
   <!-- bamboo: tall, medium, and a new shoot -->
   <g stroke-linecap="round">
-    <path d="M78 260 V30" stroke="#6F8B68" stroke-width="12"/>
-    <path d="M110 262 V82" stroke="#7D9874" stroke-width="10"/>
-    <path d="M140 264 V150" stroke="#8DA683" stroke-width="8"/>
-    <g stroke="#56704F" stroke-width="2.5"><path d="M71 70h14"/><path d="M71 118h14"/><path d="M71 166h14"/><path d="M71 214h14"/><path d="M104 122h12"/><path d="M104 170h12"/><path d="M104 218h12"/><path d="M135 192h10"/><path d="M135 232h10"/></g>
+    <path d="M78 262 V30" stroke="#2F2940" stroke-width="12"/>
+    <path d="M110 264 V82" stroke="#3A3149" stroke-width="10"/>
+    <path d="M140 266 V150" stroke="#463B55" stroke-width="8"/>
+    <g stroke="#7C6884" stroke-width="2.5"><path d="M71 70h14"/><path d="M71 118h14"/><path d="M71 166h14"/><path d="M71 214h14"/><path d="M104 122h12"/><path d="M104 170h12"/><path d="M104 218h12"/><path d="M135 192h10"/><path d="M135 232h10"/></g>
   </g>
-  <g fill="#7F9B72">
+  <g fill="#3A3149">
     <path d="M84 70 C108 56 128 58 142 64 C122 70 104 72 84 70 Z"/>
     <path d="M72 118 C50 102 32 102 18 108 C36 116 54 120 72 118 Z"/>
     <path d="M116 122 C138 110 156 112 168 118 C150 124 132 126 116 122 Z"/>
     <path d="M145 160 C162 150 176 152 186 158 C172 162 158 164 145 160 Z"/>
   </g>
-  <path d="M176 266 C176 254 178 248 182 244 C186 248 188 254 188 266 Z" fill="#8DA683"/>
-  <path d="M0 262 C70 258 140 262 200 266 L200 300 L0 300 Z" fill="#CBBDA5"/>
+  <path d="M176 268 C176 256 178 250 182 246 C186 250 188 256 188 268 Z" fill="#463B55"/>
+  <path d="M0 264 C70 260 140 264 200 268 L200 300 L0 300 Z" fill="#3F3550"/>
 </svg>
