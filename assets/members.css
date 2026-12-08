@@ -436,3 +436,41 @@
 .members-body .cover.lib-cover--release { background: #57294A; }
 .members-body .cover.lib-cover--release::before, .members-body .cover.lib-cover--release::after { border-color: #F2D2B6; }
 .members-body .course-card.is-soon .cover { opacity: 1; }
+
+/* The not-yet-a-member page uses the same full-bleed photo layout as sign-in,
+   so nothing jumps when the page finds out you're signed in. */
+.members-body .login { background: var(--paper); }
+@media (min-width: 800px) {
+  .members-body .login { min-height: calc(100vh - 72px); grid-template-columns: minmax(0, 1fr) minmax(370px, .9fr); }
+  #account .member-hero:has(.member-hero-image:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(370px, .9fr);
+    min-height: calc(100vh - 72px);
+    align-items: center;
+  }
+  .member-hero-image {
+    min-height: 100%;
+    align-self: stretch;
+  }
+  .member-hero:has(.member-hero-image:not([hidden])) .member-hero-copy {
+    justify-self: center;
+    width: min(100%, 460px);
+    padding: 48px 30px;
+  }
+}
+.member-hero-image img { animation: none !important; }
+.member-hero-image::after { background: linear-gradient(0deg, rgba(27, 22, 30, .78), transparent 80%); }
+.member-hero-image figcaption {
+  max-width: 16ch;
+  padding: clamp(24px, 5vw, 56px);
+  font: 400 clamp(2rem, 4vw, 3.75rem)/1.05 var(--serif);
+  text-shadow: none;
+}
+#account .member-hero:has(.member-hero-image:not([hidden])) h1 {
+  font: 400 clamp(2rem, 3.4vw, 2.6875rem)/1.1 var(--serif);
+  letter-spacing: -.01em;
+  margin: 0 0 10px;
+}
+
+/* Smaller footer in the members area */
+.members-body .member-footer { padding: 24px 24px 22px; gap: 4px; }
+.members-body .member-footer::before { font-size: 1.125rem; margin-bottom: 2px; }
