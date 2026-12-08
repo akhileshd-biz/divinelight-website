@@ -195,8 +195,6 @@ a.lib-card:hover .lib-card-title{color:var(--rose-deep);}
 .lib-cover--dawn::before { background: #F3C784; }
 .lib-cover--dawn::after { border-top-color: #E7B98A; }
 .lib-cover--deep { background: #2A2940; }
-.lib-cover--mist { background: #2C3446; }
-.lib-cover--mist::after { border-color: #E2D3A8; }
 .lib-cover--contour { background: #3B2A4A; }
 .lib-cover--contour::before { border-top-color: #E8C98F; box-shadow: 0 -12px 0 -1px #3B2A4A, 0 -13px 0 -1px #E8C98F, 0 -24px 0 -1px #3B2A4A, 0 -25px 0 -1px #E8C98F; }
 .lib-cover--release { background: #57294A; }

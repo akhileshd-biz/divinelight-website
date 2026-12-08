@@ -128,11 +128,11 @@ function lessonCover(item, tag) {
 
 // Recordings whose folders in the Members audio folder are still empty. Remove one once its audio is added.
 const comingSoon = [
-  { id: 'relaxation-long', type: 'Meditation', title: 'Relaxation', description: 'A longer, deeper guided relaxation for members.' },
-  { motif: 'dawn', type: 'Meditation', title: 'Morning Light Intention', description: 'A short practice to begin the day grounded and clear.' },
-  { motif: 'deep', type: 'Meditation', title: 'Soften Into Sleep', description: 'Let go of the day and ease gently toward rest.' },
   { motif: 'mist', type: 'Course', title: 'Chakra Balance Journey', description: 'Explore each energy center with guided practices and reflections.' },
+  { motif: 'deep', type: 'Meditation', title: 'Soften Into Sleep', description: 'Let go of the day and ease gently toward rest.' },
+  { id: 'relaxation-long', type: 'Meditation', title: 'Relaxation', description: 'A longer, deeper guided relaxation for members.' },
   { motif: 'contour', type: 'Course', title: 'Calm for Anxious Days', description: 'Simple, repeatable tools for moments when anxiety rises.' },
+  { motif: 'dawn', type: 'Meditation', title: 'Morning Light Intention', description: 'A short practice to begin the day grounded and clear.' },
   { motif: 'release', type: 'Healing tool', title: 'Emotional Release Practice', description: "A guided way to notice, name, and let go of what you've been carrying." },
 ];
 

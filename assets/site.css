@@ -495,3 +495,30 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
 .compact-footer a:hover, .member-footer a:hover { color: #F4E6C8; }
 @media (max-width: 640px) { .site-footer.compact-footer { padding-bottom: 96px; } }
 
+
+/* ---------- Free meditation pop-up ---------- */
+.dl-pop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(30, 22, 38, .55); backdrop-filter: blur(3px); }
+.dl-pop[hidden] { display: none; }
+.dl-pop-card { position: relative; width: min(100%, 760px); display: grid; grid-template-columns: 1fr 1.15fr; background: #F8F7FA; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(20, 14, 28, .35); animation: dl-pop-in .35s cubic-bezier(.16, 1, .3, 1); }
+@keyframes dl-pop-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.dl-pop-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dl-pop-body { padding: 36px 34px 30px; }
+.dl-pop-eyebrow { display: block; font: 500 12px/1.3 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #543D60; margin-bottom: 10px; }
+.dl-pop h2 { font: 500 1.75rem/1.15 'Newsreader', Georgia, serif; color: #272824; margin: 0 0 10px; }
+.dl-pop p { font-size: .9375rem; line-height: 1.6; color: #595A50; margin: 0 0 18px; }
+.dl-pop-form label { display: block; margin-bottom: 12px; }
+.dl-pop-form label span { display: block; font-size: .8125rem; color: #595A50; margin-bottom: 5px; }
+.dl-pop-form input { width: 100%; height: 46px; padding: 0 14px; border: 1px solid #E4DFE9; border-radius: 10px; background: #fff; font: inherit; color: #272824; }
+.dl-pop-form input:focus { outline: 2px solid #543D60; outline-offset: 1px; }
+.dl-pop-form button, .dl-pop-listen { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 4px; border: 0; border-radius: 999px; background: #543D60; color: #fff; font: 600 .9375rem 'DM Sans', sans-serif; cursor: pointer; text-decoration: none; }
+.dl-pop-form button:hover, .dl-pop-listen:hover { background: #44304D; color: #fff; }
+.dl-pop-note { margin: 10px 0 0 !important; font-size: .8125rem !important; text-align: center; }
+.dl-pop-hp { position: absolute; left: -9999px; }
+.dl-pop-close { position: absolute; top: 10px; right: 12px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(248, 247, 250, .9); color: #272824; font-size: 24px; line-height: 1; cursor: pointer; }
+@media (max-width: 640px) {
+  .dl-pop { align-items: end; padding: 0; }
+  .dl-pop-card { grid-template-columns: 1fr; border-radius: 18px 18px 0 0; max-height: 92vh; overflow-y: auto; }
+  .dl-pop-art { height: 140px; }
+  .dl-pop-body { padding: 24px 22px 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .dl-pop-card { animation: none; } }
