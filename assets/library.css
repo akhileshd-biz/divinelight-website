@@ -181,3 +181,7 @@ a.lib-card:hover .lib-card-title{color:var(--rose-deep);}
 /* Illustrated card covers (Library grid) */
 .lib-cover--art::before,.lib-cover--art::after{content:none;}
 .lib-cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+/* Member sign in: sized to its text and quieter than "Listen now", so new visitors start with Relax */
+.lib-hero .lib-btn{align-self:flex-start;background:transparent;color:var(--brand-plum);box-shadow:inset 0 0 0 1.5px var(--brand-plum);}
+.lib-hero .lib-btn:hover{background:var(--brand-plum);color:#fff;}

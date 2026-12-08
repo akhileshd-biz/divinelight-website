@@ -27,8 +27,8 @@ Checked 2026-11-13 on https://divinelighthealing-lifecoach.com
    - Value: `v=DMARC1; p=none; rua=mailto:info@divinelighthealing-lifecoach.com`
 2. **Refund and cancellation policy (your decision, then Claude adds it).** The Legal page only says the policy is "shared at the time of scheduling". Now that people pay online, write it on the Legal page and link it next to the Pay buttons.
 3. **Stripe receipts (you, 1 min).** Stripe: Settings, Customer emails: turn on "Successful payments" so clients get a receipt.
-4. **Small tap targets (optional, Claude).** BUILT, draft awaiting OK. "Compare all services", "Read more testimonials", "All services" and the Legal page menu are a little small to tap on phones.
-5. **Old address (optional, Claude).** BUILT, draft awaiting OK. divinelight-reiki.netlify.app still shows the site instead of forwarding to the new domain.
+4. **Small tap targets (optional, Claude).** DONE 2026-12-07. "Compare all services", "Read more testimonials", "All services" and the Legal page menu are a little small to tap on phones.
+5. **Old address (optional, Claude).** DONE 2026-12-07: forwards to the real domain. divinelight-reiki.netlify.app still shows the site instead of forwarding to the new domain.
 
 ## Upkeep
 
