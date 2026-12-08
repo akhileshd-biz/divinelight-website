@@ -474,3 +474,15 @@
 /* Smaller footer in the members area */
 
 
+
+/* Phones and narrow windows: the photo stays big, edge to edge. */
+@media (max-width: 799px) {
+  .members-body .login-art,
+  .member-hero-image {
+    display: flex;
+    min-height: min(58vh, 520px);
+    aspect-ratio: auto;
+  }
+  .members-body .login-art p,
+  .member-hero-image figcaption { font-size: clamp(2rem, 8vw, 2.75rem); }
+}
