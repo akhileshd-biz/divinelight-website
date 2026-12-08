@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <!-- Divine Light: a lotus opening on still water under a soft, rising light. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3E5A"/><stop offset=".7" stop-color="#9A7C93"/><stop offset="1" stop-color="#C9A6A8"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5A78"/><stop offset="1" stop-color="#3A3049"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F6E3BE" stop-opacity=".75"/><stop offset="1" stop-color="#F6E3BE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="200" cy="168" r="120" fill="url(#glow)"/>
+  <g stroke="#F6E3BE" stroke-width="1.4" stroke-linecap="round" opacity=".35">
+    <path d="M200 40v40"/><path d="M130 62l20 34"/><path d="M270 62l-20 34"/><path d="M80 110l34 18"/><path d="M320 110l-34 18"/>
+  </g>
+  <rect y="196" width="400" height="104" fill="url(#water)"/>
+  <ellipse cx="200" cy="200" rx="150" ry="5" fill="#F6E3BE" opacity=".28"/>
+  <g fill="#F4E6C8">
+    <path d="M200 112c14 18 18 46 0 82c-18-36-14-64 0-82z"/>
+    <path d="M200 194c-10-26-30-46-56-52c2 30 26 50 56 52z" opacity=".9"/>
+    <path d="M200 194c10-26 30-46 56-52c-2 30-26 50-56 52z" opacity=".9"/>
+    <path d="M200 196c-24-8-52-8-74 4c22 12 50 10 74-4z" opacity=".75"/>
+    <path d="M200 196c24-8 52-8 74 4c-22 12-50 10-74-4z" opacity=".75"/>
+  </g>
+  <g stroke="#F4E6C8" stroke-linecap="round" fill="none">
+    <path d="M168 222h64" stroke-width="2.6" opacity=".55"/>
+    <path d="M180 238h40" stroke-width="2.2" opacity=".4"/>
+    <path d="M190 254h20" stroke-width="2" opacity=".28"/>
+  </g>
+  <g stroke="#C7B4CF" stroke-width="1.2" fill="none" opacity=".45" stroke-linecap="round">
+    <path d="M40 236 q30 -6 60 0"/><path d="M300 228 q30 -6 60 0"/><path d="M70 274 q40 -7 80 0"/><path d="M260 268 q40 -7 80 0"/>
+  </g>
+</svg>

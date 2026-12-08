@@ -462,3 +462,36 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
 
 /* ---------- Easy-to-tap back link on service pages ---------- */
 .back-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; }
+
+/* ---------- Footer: a deep dusk band to close every page ---------- */
+.site-footer.compact-footer, .members-body .member-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 44px 24px 36px;
+  background: #2E2536;
+  color: #CFC3D8;
+  border-top: 0;
+  text-align: center;
+}
+.site-footer.compact-footer::before, .members-body .member-footer::before {
+  content: "Divine Light";
+  font: 600 1.375rem/1 'Cinzel', Georgia, serif;
+  letter-spacing: .08em;
+  color: #F4E6C8;
+}
+.site-footer.compact-footer::after, .members-body .member-footer::after {
+  content: "© 2026 Divine Light Healing & Life Coaching";
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(244, 230, 200, .16);
+  width: min(100%, 640px);
+  font-size: .8125rem;
+  color: #A797B3;
+}
+.compact-footer .footer-location { color: #CFC3D8; font-size: .9375rem; padding: 0; }
+.compact-footer a, .member-footer a { color: #EEE6F2; font-size: .9375rem; }
+.compact-footer a:hover, .member-footer a:hover { color: #F4E6C8; }
+@media (max-width: 640px) { .site-footer.compact-footer { padding-bottom: 96px; } }
+

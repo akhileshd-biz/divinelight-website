@@ -318,3 +318,110 @@
 .member-audio-info{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .member-audio-meta{color:var(--muted);font-size:14px}
 .member-audio-player{width:100%;max-width:520px;height:40px}
+
+/* ---------- Match the public site: plum palette, Newsreader + DM Sans ---------- */
+.members-body {
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --paper: #F8F7FA;
+  --line: #E4DFE9;
+  --gold: #8A6F96;
+  --deep: #3A2D42;
+  --plum: #543D60;
+  --plum-hover: #44304D;
+}
+.members-body .eyebrow { color: var(--plum); }
+.members-body .cta, .members-body .player-btn { background: var(--plum); }
+.members-body .cta:hover { background: var(--plum-hover); }
+.members-body .card-body progress, .members-body #library-progress { accent-color: var(--plum); }
+.members-body .course-card { box-shadow: 0 14px 40px rgba(58, 45, 66, .08); }
+.members-body .text-link { color: var(--plum); }
+
+/* Card covers: the same illustrated dusk scenes as the public Library */
+.members-body .cover { background: #4A3E5A; }
+.members-body .cover::before, .members-body .cover::after { content: none; }
+.members-body .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.members-body .cover-tag { position: absolute; z-index: 1; left: 16px; bottom: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(248, 247, 250, .9); color: var(--ink); font: 500 12px/1.2 var(--sans); letter-spacing: .02em; }
+.members-body .cover-divine { background: radial-gradient(ellipse at 50% 42%, rgba(244, 230, 200, .35), transparent 45%), linear-gradient(160deg, #4A3E5A, #2F2940); }
+.members-body .cover-divine svg { width: 96px; height: auto; fill: none; stroke: #F4E6C8; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; position: relative; }
+.members-body .card-meta { margin: -8px 0 14px; color: var(--muted); font-size: 13px; }
+.members-body .card-audio { width: 100%; height: 40px; margin: 0 0 14px; }
+.members-body .card-actions { display: flex; gap: 10px; }
+.members-body .card-actions .cta { flex: 1; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; }
+.members-body .card-actions .cta.secondary { background: transparent; color: var(--plum); box-shadow: inset 0 0 0 1.5px var(--plum); }
+.members-body .card-actions .cta.secondary:hover { background: var(--plum); color: #fff; }
+.members-body .course-card.is-soon .cover { opacity: .72; }
+.members-body .soon-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--rose-tint, #F0EBF5); color: var(--plum); font: 500 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+
+/* Course cover motifs, shared with the public library page */
+.lib-cover{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.lib-cover::before, .lib-cover::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.lib-cover svg{position:relative;z-index:1;width:34%;height:auto;}
+.lib-cover svg path,.lib-cover svg circle{fill:none;stroke:#FFFFFF;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.lib-cover-label{position:absolute;left:14px;bottom:12px;z-index:1;font-size:12px;font-weight:600;letter-spacing:.06em;color:#272824;background:rgba(255,255,255,.82);padding:3px 10px;border-radius:999px;}
+.members-body .cover.lib-cover--dusk { background: #594D66; }
+.members-body .cover.lib-cover--dusk::before {
+  width: 58%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid rgba(245,239,217,.32);
+}
+.members-body .cover.lib-cover--dawn {
+  background: linear-gradient(to bottom, #88677E 62%, #65485F 62%);
+}
+.members-body .cover.lib-cover--dawn::before {
+  width: 32%; aspect-ratio: 1; bottom: 38%;
+  background: #F3D6A2; clip-path: inset(0 0 50%); transform: translateY(50%);
+  border-radius: 50%;
+}
+.members-body .cover.lib-cover--dawn::after { inset: 72% 14% auto; border-top: 1px solid #D7B5CE; }
+
+.members-body .cover.lib-cover--deep { background: #38374D; }
+.members-body .cover.lib-cover--deep::before {
+  width: 28%; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: -12px 8px 0 2px #EAE1C8;
+  transform: translate(12%, -12%);
+}
+.members-body .cover.lib-cover--deep::after {
+  width: 3px; height: 3px; border-radius: 50%; background: #EAE1C8;
+  top: 27%; left: 69%; box-shadow: -85px -5px #B4B7B3, 18px 42px #B4B7B3;
+}
+.members-body .cover.lib-cover--mist { background: #E8E0ED; }
+.members-body .cover.lib-cover--mist::before {
+  width: 8%; height: 68%; border-radius: 999px;
+  background: linear-gradient(to bottom, #756777 0 14%, #647386 14% 28%, #52767B 28% 42%,
+    #64775D 42% 56%, #AA8B50 56% 70%, #A66B4C 70% 85%, #824F4A 85%);
+}
+.members-body .cover.lib-cover--mist::after { width: 42%; aspect-ratio: 1; border: 1px solid #9C88A7; border-radius: 50%; }
+.members-body .cover.lib-cover--contour { background: #E9E1EE; }
+.members-body .cover.lib-cover--contour::before {
+  width: 144%; height: 44%; top: 56%; left: -12%; border-radius: 50%;
+  border-top: 1px solid #786481; transform: rotate(-12deg);
+  box-shadow: 0 -12px 0 -1px #E9E1EE, 0 -13px 0 -1px #786481,
+    0 -24px 0 -1px #E9E1EE, 0 -25px 0 -1px #786481;
+}
+.members-body .cover.lib-cover--release { background: #786079; }
+.members-body .cover.lib-cover--release::before, .members-body .cover.lib-cover--release::after {
+  width: 43%; aspect-ratio: 1; border: 1px solid #EED9E8; border-radius: 50%;
+}
+.members-body .cover.lib-cover--release::before { transform: translateX(-20%); }
+.members-body .cover.lib-cover--release::after { transform: translateX(20%); }
+
+.members-body .cover.lib-cover::before, .members-body .cover.lib-cover::after { content: ""; }
+
+/* Cards styled like the public library page: open card, rounded cover, small type label */
+.members-body .grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 40px 28px; }
+.members-body .course-card { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+.members-body .course-card:hover { transform: none; box-shadow: none; }
+.members-body .course-card .cover { height: auto; aspect-ratio: 4 / 3; border-radius: 12px; padding: 0; transition: transform .25s ease, box-shadow .25s ease; }
+.members-body .course-card:hover .cover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(39, 40, 36, .14); }
+.members-body .course-card .card-body { padding: 18px 0 0; }
+.members-body .course-card .card-meta { display: block; font: 500 12px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft, #5B5466); margin-bottom: 10px; }
+.members-body .course-card .card-title { font: 500 26px/1.2 var(--serif); margin: 0 0 12px; }
+.members-body .course-card .card-description { min-height: 0; font-size: 15.5px; margin: 0 0 16px; }
+.members-body .course-card .cover h2 { font-size: clamp(30px, 3vw, 40px); }
+
+/* While we check whether someone is already signed in, keep the sign-in form out of sight so it does not flash. */
+.login[data-checking] .login-content { visibility: hidden; }
