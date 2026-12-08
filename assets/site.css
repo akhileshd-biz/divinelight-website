@@ -535,3 +535,24 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
 .site-footer.compact-footer::after, .members-body .member-footer::after { content: none; }
 .compact-footer .footer-location { display: none; }
 .site-footer.compact-footer, .members-body .member-footer { padding-top: clamp(40px, 6vw, 60px); }
+
+/* ---------- One button shape and colour across the site: plum pills ---------- */
+html body:not(.members-body) .btn,
+html .site-header > .nav-booking,
+html .lib-btn { border-radius: 999px; }
+html .site-header > .nav-booking { padding-inline: 20px; }
+html body:not(.members-body) .btn-primary,
+html .site-header > .nav-booking { background: #543D60; color: #fff; }
+html body:not(.members-body) .btn-primary:hover,
+html .site-header > .nav-booking:hover,
+html .lib-btn:not(.dl-reveal):hover { background: #44304D; color: #fff; }
+html body:not(.members-body) .btn-secondary { background: transparent; color: #543D60; border-color: #543D60; }
+html body:not(.members-body) .btn-secondary:hover { background: #543D60; color: #fff; }
+
+/* ---------- One type system: Cinzel (name), Newsreader (headings, quotes), DM Sans (everything else) ---------- */
+:root { --meta-font: 'DM Sans', system-ui, sans-serif; }
+html .dl-stat, html .dl-plan-price { font-family: 'Newsreader', Georgia, serif; }
+html .dl-plan-badge, html .dl-plan-price span:not(.dl-num) { font-family: 'DM Sans', system-ui, sans-serif; }
+html .members-body .brand-sub { font: 400 .8rem/1.2 'DM Sans', system-ui, sans-serif; font-style: normal; letter-spacing: normal; text-transform: none; }
+html .quote-card .body { font-family: 'Newsreader', Georgia, serif; font-size: 1.1875rem; line-height: 1.6; }
+html .quote-strip { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1.25rem; line-height: 1.55; border-radius: 12px; }

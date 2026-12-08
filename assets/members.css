@@ -265,7 +265,7 @@
 }
 .members-body .login-art {
   background: linear-gradient(0deg, rgba(27, 22, 30, .78), transparent 80%),
-    url('/assets/member-woodland-path.webp') center / cover;
+    url('/assets/member-woodland-path.webp') center / cover, #3C4A34;
   align-items: flex-start;
   justify-content: flex-end;
   min-height: clamp(260px, 43vw, 540px);
