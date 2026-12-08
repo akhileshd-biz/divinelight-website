@@ -189,3 +189,16 @@ a.lib-card:hover .lib-card-title{color:var(--rose-deep);}
 /* The library's closing line sits on the same dusk band, just above the footer. */
 .lib-reflection { background: #2E2536; border-top: 0; padding: clamp(40px, 6vw, 64px) 24px 0; }
 .lib-reflection p { color: #F4E6C8; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: clamp(1.25rem, 3vw, 1.75rem); max-width: 44ch; }
+
+/* Richer, deeper course covers (night tones with warm gold lines) */
+.lib-cover--dawn { background: linear-gradient(to bottom, #6E3F62 62%, #45263F 62%); }
+.lib-cover--dawn::before { background: #F3C784; }
+.lib-cover--dawn::after { border-top-color: #E7B98A; }
+.lib-cover--deep { background: #2A2940; }
+.lib-cover--mist { background: #2C3446; }
+.lib-cover--mist::after { border-color: #E2D3A8; }
+.lib-cover--contour { background: #3B2A4A; }
+.lib-cover--contour::before { border-top-color: #E8C98F; box-shadow: 0 -12px 0 -1px #3B2A4A, 0 -13px 0 -1px #E8C98F, 0 -24px 0 -1px #3B2A4A, 0 -25px 0 -1px #E8C98F; }
+.lib-cover--release { background: #57294A; }
+.lib-cover--release::before, .lib-cover--release::after { border-color: #F2D2B6; }
+.lib-card.is-soon .lib-cover { filter: none; }

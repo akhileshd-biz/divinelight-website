@@ -425,3 +425,16 @@
 
 /* While we check whether someone is already signed in, keep the sign-in form out of sight so it does not flash. */
 .login[data-checking] .login-content { visibility: hidden; }
+
+/* Richer, deeper course covers (night tones with warm gold lines) */
+.members-body .cover.lib-cover--dawn { background: linear-gradient(to bottom, #6E3F62 62%, #45263F 62%); }
+.members-body .cover.lib-cover--dawn::before { background: #F3C784; }
+.members-body .cover.lib-cover--dawn::after { border-top-color: #E7B98A; }
+.members-body .cover.lib-cover--deep { background: #2A2940; }
+.members-body .cover.lib-cover--mist { background: #2C3446; }
+.members-body .cover.lib-cover--mist::after { border-color: #E2D3A8; }
+.members-body .cover.lib-cover--contour { background: #3B2A4A; }
+.members-body .cover.lib-cover--contour::before { border-top-color: #E8C98F; box-shadow: 0 -12px 0 -1px #3B2A4A, 0 -13px 0 -1px #E8C98F, 0 -24px 0 -1px #3B2A4A, 0 -25px 0 -1px #E8C98F; }
+.members-body .cover.lib-cover--release { background: #57294A; }
+.members-body .cover.lib-cover--release::before, .members-body .cover.lib-cover--release::after { border-color: #F2D2B6; }
+.members-body .course-card.is-soon .cover { opacity: 1; }
