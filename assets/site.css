@@ -259,7 +259,7 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
   font: italic 500 1rem/1.1 'Cormorant Garamond', Georgia, serif;
   text-transform: none;
   letter-spacing: normal;
-  color: #595A50;
+  color: #5E5666;
 }
 .site-header .nav-links { justify-content: center; gap: 0 clamp(12px, 2.3vw, 28px); }
 .site-header .nav-links a {
@@ -310,7 +310,7 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #F0EEE7;
+  background: #F0EBF5;
   border-bottom: 1px solid #E8E5DE;
   padding-block: 64px;
 }
@@ -504,17 +504,17 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
 .dl-pop-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dl-pop-body { padding: 36px 34px 30px; }
 .dl-pop-eyebrow { display: block; font: 500 12px/1.3 'DM Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #543D60; margin-bottom: 10px; }
-.dl-pop h2 { font: 500 1.75rem/1.15 'Newsreader', Georgia, serif; color: #272824; margin: 0 0 10px; }
-.dl-pop p { font-size: .9375rem; line-height: 1.6; color: #595A50; margin: 0 0 18px; }
+.dl-pop h2 { font: 500 1.75rem/1.15 'Newsreader', Georgia, serif; color: #2A2530; margin: 0 0 10px; }
+.dl-pop p { font-size: .9375rem; line-height: 1.6; color: #5E5666; margin: 0 0 18px; }
 .dl-pop-form label { display: block; margin-bottom: 12px; }
-.dl-pop-form label span { display: block; font-size: .8125rem; color: #595A50; margin-bottom: 5px; }
-.dl-pop-form input { width: 100%; height: 46px; padding: 0 14px; border: 1px solid #E4DFE9; border-radius: 10px; background: #fff; font: inherit; color: #272824; }
+.dl-pop-form label span { display: block; font-size: .8125rem; color: #5E5666; margin-bottom: 5px; }
+.dl-pop-form input { width: 100%; height: 46px; padding: 0 14px; border: 1px solid #E4DFE9; border-radius: 10px; background: #fff; font: inherit; color: #2A2530; }
 .dl-pop-form input:focus { outline: 2px solid #543D60; outline-offset: 1px; }
 .dl-pop-form button, .dl-pop-listen { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 4px; border: 0; border-radius: 999px; background: #543D60; color: #fff; font: 600 .9375rem 'DM Sans', sans-serif; cursor: pointer; text-decoration: none; }
 .dl-pop-form button:hover, .dl-pop-listen:hover { background: #44304D; color: #fff; }
 .dl-pop-note { margin: 10px 0 0 !important; font-size: .8125rem !important; text-align: center; }
 .dl-pop-hp { position: absolute; left: -9999px; }
-.dl-pop-close { position: absolute; top: 10px; right: 12px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(248, 247, 250, .9); color: #272824; font-size: 24px; line-height: 1; cursor: pointer; }
+.dl-pop-close { position: absolute; top: 10px; right: 12px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(248, 247, 250, .9); color: #2A2530; font-size: 24px; line-height: 1; cursor: pointer; }
 @media (max-width: 640px) {
   .dl-pop { align-items: end; padding: 0; }
   .dl-pop-card { grid-template-columns: 1fr; border-radius: 18px 18px 0 0; max-height: 92vh; overflow-y: auto; }
@@ -535,3 +535,34 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
 .site-footer.compact-footer::after, .members-body .member-footer::after { content: none; }
 .compact-footer .footer-location { display: none; }
 .site-footer.compact-footer, .members-body .member-footer { padding-top: clamp(40px, 6vw, 60px); }
+
+/* ---------- One button shape and colour across the site: plum pills ---------- */
+html body:not(.members-body) .btn,
+html .site-header > .nav-booking,
+html .lib-btn { border-radius: 999px; }
+html .site-header > .nav-booking { padding-inline: 20px; }
+html body:not(.members-body) .btn-primary,
+html .site-header > .nav-booking { background: #543D60; color: #fff; }
+html body:not(.members-body) .btn-primary:hover,
+html .site-header > .nav-booking:hover,
+html .lib-btn:not(.dl-reveal):hover { background: #44304D; color: #fff; }
+html body:not(.members-body) .btn-secondary { background: transparent; color: #543D60; border-color: #543D60; }
+html body:not(.members-body) .btn-secondary:hover { background: #543D60; color: #fff; }
+
+/* ---------- One type system: Cinzel (name), Newsreader (headings, quotes), DM Sans (everything else) ---------- */
+:root { --meta-font: 'DM Sans', system-ui, sans-serif; }
+html .dl-stat, html .dl-plan-price { font-family: 'Newsreader', Georgia, serif; }
+html .dl-plan-badge, html .dl-plan-price span:not(.dl-num) { font-family: 'DM Sans', system-ui, sans-serif; }
+html .members-body .brand-sub { font: 400 .8rem/1.2 'DM Sans', system-ui, sans-serif; font-style: normal; letter-spacing: normal; text-transform: none; }
+html .quote-card .body { font-family: 'Newsreader', Georgia, serif; font-size: 1.1875rem; line-height: 1.6; }
+html .quote-strip { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1.25rem; line-height: 1.55; border-radius: 12px; }
+
+/* Footer, tightened: one short quote line and one row of links. */
+.site-footer.compact-footer, .members-body .member-footer { padding: 26px 24px 20px; gap: 2px; }
+.site-footer.compact-footer::before, .members-body .member-footer::before {
+  font-size: clamp(1rem, 1.6vw, 1.1875rem);
+  max-width: none;
+  margin-bottom: 4px;
+}
+.compact-footer a, .member-footer a { font-size: .875rem; min-height: 40px; }
+@media (max-width: 640px) { .site-footer.compact-footer { padding-bottom: 84px; } }

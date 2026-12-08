@@ -2,15 +2,15 @@
 :root {
   --paper: #F8F7FA;
   --card: #FFFFFF;
-  --ink: #272824;
-  --ink-soft: #595A50;
+  --ink: #2A2530;
+  --ink-soft: #5E5666;
   --line: #E4DFE9;
-  --rose: #35362F;
-  --rose-deep: #35362F;
+  --rose: #2E2536;
+  --rose-deep: #2E2536;
   --rose-tint: #F0EBF5;
   --display-font: 'Newsreader', Georgia, serif;
   --body-font: 'DM Sans', system-ui, sans-serif;
-  --meta-font: 'JetBrains Mono', monospace;
+  --meta-font: 'DM Sans', system-ui, sans-serif;
   --fluid-gap: clamp(1.25rem, 4vw, 3rem);
   --section-space: clamp(3rem, 8vw, 7rem);
   --editorial-ease: cubic-bezier(.16, 1, .3, 1);

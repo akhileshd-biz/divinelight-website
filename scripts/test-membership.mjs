@@ -73,7 +73,7 @@ try {
     apiCalls.length = 0;
     await page.goto(origin + '/membership-test');
     await page.waitForURL(origin + demoPath);
-    await page.getByRole('heading', { name: 'Your member library' }).waitFor();
+    await page.getByRole('heading', { name: /^(Your member library|Welcome back, .+)$/ }).waitFor();
     await page.getByRole('button', { name: 'Start first lesson' }).press('Enter');
     await page.getByRole('button', { name: 'Mark complete', exact: true }).click();
     await page.getByRole('button', { name: 'Mark incomplete', exact: true }).waitFor();

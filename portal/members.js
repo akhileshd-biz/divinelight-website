@@ -22,7 +22,7 @@ const demoProgressKey = 'divine-light-demo-progress';
 
 function demoAccount() {
   const completed = JSON.parse(sessionStorage.getItem(demoProgressKey) || '[]');
-  return { active: true, hasBilling: false, lessons: demoLessons, completed, memberAudio: demoMemberAudio };
+  return { firstName: 'Alex', active: true, hasBilling: false, lessons: demoLessons, completed, memberAudio: demoMemberAudio };
 }
 
 
@@ -119,8 +119,6 @@ function lessonCover(item, tag) {
     img.alt = '';
     img.loading = 'lazy';
     cover.append(img);
-  } else {
-    cover.innerHTML = '<svg viewBox="0 0 64 48"><path d="M32 6c6 7 8 15 0 30C24 21 26 13 32 6z"/><path d="M32 36C25 30 14 26 6 26c3 9 14 14 26 10z"/><path d="M32 36c7-6 18-10 26-10-3 9-14 14-26 10z"/><path d="M10 43h44"/></svg>';
   }
   if (tag) cover.append(element('span', 'cover-tag', tag));
   return cover;
@@ -248,6 +246,7 @@ async function openAccount() {
   byId('account').hidden = false;
   const showPreview = !demo && !account.active;
   byId('account-title').textContent = showPreview ? 'Personal member library' : 'Your member library';
+  if (!showPreview && account.firstName) byId('account-title').textContent = `Welcome back, ${account.firstName}`;
   byId('member-preview').hidden = !showPreview;
   byId('member-preview-copy').hidden = !showPreview;
   byId('subscription-status').textContent = account.active ? 'Your membership is active.' :
