@@ -21,3 +21,10 @@
   from = "/membership-test"
   to = "/members?demo=1&view=library"
   status = 302
+
+# Send the old Netlify address to the real domain (keeps the page path).
+[[redirects]]
+  from = "https://divinelight-reiki.netlify.app/*"
+  to = "https://divinelighthealing-lifecoach.com/:splat"
+  status = 301
+  force = true

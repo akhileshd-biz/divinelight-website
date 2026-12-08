@@ -459,3 +459,6 @@ a.dl-tile:hover .dl-arrow { transform: translateX(5px); }
   font-size: .875rem;
 }
 .compact-footer a:hover, .member-footer a:hover { text-decoration: underline; }
+
+/* ---------- Easy-to-tap back link on service pages ---------- */
+.back-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; }
