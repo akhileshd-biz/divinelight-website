@@ -48,7 +48,7 @@ a.lib-card:hover .lib-card-title{color:var(--rose-deep);}
 }
 .lib-cover svg{position:relative;z-index:1;width:34%;height:auto;}
 .lib-cover svg path,.lib-cover svg circle{fill:none;stroke:#FFFFFF;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
-.lib-cover-label{position:absolute;left:14px;bottom:12px;z-index:1;font-size:12px;font-weight:600;letter-spacing:.06em;color:#272824;background:rgba(255,255,255,.82);padding:3px 10px;border-radius:999px;}
+.lib-cover-label{position:absolute;left:14px;bottom:12px;z-index:1;font-size:12px;font-weight:600;letter-spacing:.06em;color:#2A2530;background:rgba(255,255,255,.82);padding:3px 10px;border-radius:999px;}
 .lib-cover--dusk { background: #594D66; }
 .lib-cover--dusk::before {
   width: 58%; aspect-ratio: 1; border-radius: 50%;
