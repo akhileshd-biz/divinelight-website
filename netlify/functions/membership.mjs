@@ -63,11 +63,13 @@ export default async function membership(request) {
     const body = request.method === 'POST' ? await request.json().catch(() => null) : null;
     let customer = await accounts.get(userKey);
     let clearedCustomer = false;
+    let customerName = '';
     // A saved customer can go missing (deleted in Stripe, or created with a key from
     // the other Stripe mode). Forget it so the member can start fresh.
     if (customer) {
       try {
         const record = await stripe.customers.retrieve(customer);
+        customerName = record?.name || '';
         if (record?.deleted) throw Object.assign(new Error('deleted'), { code: 'resource_missing' });
       } catch (error) {
         if (error?.code !== 'resource_missing') throw error;
@@ -107,11 +109,23 @@ export default async function membership(request) {
     }
 
     if (request.method === 'GET') {
+      // First name for the greeting: the Stripe customer's name, or else the
+      // cardholder name from their saved card. Never required.
+      let firstName = '';
+      try {
+        let full = customerName;
+        if (!full && customer) {
+          const cards = await stripe.paymentMethods.list({ customer, limit: 1 });
+          full = cards.data[0]?.billing_details?.name || '';
+        }
+        firstName = full.trim().split(/\s+/)[0] || '';
+        firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+      } catch { firstName = ''; }
       // Keep the /media/Paid/ lock in step with what this page shows.
       await rememberPaidAccess(user, active || ownsLibrary);
       const completed = active ? await Promise.all(lessons.map(async ({ id }) =>
         (await progress.get(`${userKey}/${id}`)) === 'complete' ? id : null)) : [];
-      return json({ email: user.email, active, hasBilling, billingReady: true, lessons: active ? lessons : [], completed: completed.filter(Boolean),
+      return json({ email: user.email, firstName, active, hasBilling, billingReady: true, lessons: active ? lessons : [], completed: completed.filter(Boolean),
         libraryForSale: Boolean(libraryPrice), ownsLibrary, downloads: ownsLibrary ? downloads : [],
         memberAudio: active || ownsLibrary ? memberAudio : [] });
     }

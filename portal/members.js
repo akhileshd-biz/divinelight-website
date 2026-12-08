@@ -22,7 +22,7 @@ const demoProgressKey = 'divine-light-demo-progress';
 
 function demoAccount() {
   const completed = JSON.parse(sessionStorage.getItem(demoProgressKey) || '[]');
-  return { active: true, hasBilling: false, lessons: demoLessons, completed, memberAudio: demoMemberAudio };
+  return { firstName: 'Alex', active: true, hasBilling: false, lessons: demoLessons, completed, memberAudio: demoMemberAudio };
 }
 
 
@@ -248,6 +248,7 @@ async function openAccount() {
   byId('account').hidden = false;
   const showPreview = !demo && !account.active;
   byId('account-title').textContent = showPreview ? 'Personal member library' : 'Your member library';
+  if (!showPreview && account.firstName) byId('account-title').textContent = `Welcome back, ${account.firstName}`;
   byId('member-preview').hidden = !showPreview;
   byId('member-preview-copy').hidden = !showPreview;
   byId('subscription-status').textContent = account.active ? 'Your membership is active.' :
