@@ -29,7 +29,7 @@
       applyFilter(b.getAttribute('data-filter'), animate);
     });
   });
-  if (chips.length) applyFilter('all');
+  if (cards.length) applyFilter('all');
 
   /* ---------- Audio player on lesson pages ---------- */
   var player = document.querySelector('.lib-player');
