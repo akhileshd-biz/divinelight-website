@@ -180,3 +180,7 @@ body.home-page .container {
   .rates-payment { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; text-align: left; }
   .rates-price small { display: inline; }
 }
+
+/* Header menu: a quieter, lighter voice so the Cinzel name and Newsreader headings lead */
+.site-header .nav-links a:not(.btn) { font: 500 .9375rem/1 var(--body-font); letter-spacing: .02em; color: var(--ink-soft, #5c5164); }
+.site-header .nav-links a:not(.btn):hover, .site-header .nav-links a[aria-current="page"] { color: var(--ink); }
