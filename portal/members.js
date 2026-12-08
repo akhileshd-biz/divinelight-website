@@ -12,13 +12,17 @@ const demo = query.get('demo') === '1';
 const demoEmail = 'demo@example.com';
 const demoLessons = [
   { id: 'divine', title: 'Divine Light', ...divineLightDetails },
-  { id: 'sleep', title: 'Sleep', ...relaxDetails },
+  { id: 'sleep', title: 'Relax', ...relaxDetails },
+];
+const demoMemberAudio = [
+  { id: 'i-am-enough-long', title: 'I am worthy, I am enough', minutes: 28, file: '/media/Paid/i-am-enough-long.mp3', name: 'Divine-Light-I-Am-Enough-Long.mp3', size: '40 MB' },
+  { id: 'building-patience-long', title: 'Building patience', minutes: 30, file: '/media/Paid/building-patience-long.mp3', name: 'Divine-Light-Building-Patience-Long.mp3', size: '42 MB' },
 ];
 const demoProgressKey = 'divine-light-demo-progress';
 
 function demoAccount() {
   const completed = JSON.parse(sessionStorage.getItem(demoProgressKey) || '[]');
-  return { active: true, hasBilling: false, lessons: demoLessons, completed };
+  return { active: true, hasBilling: false, lessons: demoLessons, completed, memberAudio: demoMemberAudio };
 }
 
 
@@ -81,8 +85,7 @@ function renderCards() {
   renderLibraryProgress();
   byId('lessons').replaceChildren(...account.lessons.map(lesson => {
     const card = element('article', 'course-card');
-    const cover = element('div', `cover cover-${lesson.id === 'sleep' ? 'sleep' : 'light'}`);
-    cover.append(element('h2', '', lesson.title));
+    const cover = lessonCover(lesson);
     const body = element('div', 'card-body');
     const progress = element('progress', '');
     progress.max = 1;
@@ -94,7 +97,78 @@ function renderCards() {
     body.append(element('h3', 'card-title', lesson.title), progress, element('p', 'card-description', lesson.description), button);
     card.append(cover, body);
     return card;
-  }));
+  }), ...recordingCards(), ...comingSoonCards());
+}
+
+// Cover art shared with the public Library, so both areas look like one site.
+const coverArt = {
+  divine: '/assets/covers/divine-light.svg',
+  'relaxation-long': '/assets/covers/relaxation.svg',
+  sleep: '/assets/covers/relax.svg',
+  'i-am-enough-long': '/assets/covers/i-am-enough.svg',
+  'building-patience-long': '/assets/covers/building-patience.svg',
+};
+
+function lessonCover(item, tag) {
+  const art = coverArt[item.id];
+  const cover = element('div', art ? 'cover cover-art-wrap' : 'cover cover-divine');
+  cover.setAttribute('aria-hidden', 'true');
+  if (art) {
+    const img = element('img', 'cover-art');
+    img.src = art;
+    img.alt = '';
+    img.loading = 'lazy';
+    cover.append(img);
+  } else {
+    cover.innerHTML = '<svg viewBox="0 0 64 48"><path d="M32 6c6 7 8 15 0 30C24 21 26 13 32 6z"/><path d="M32 36C25 30 14 26 6 26c3 9 14 14 26 10z"/><path d="M32 36c7-6 18-10 26-10-3 9-14 14-26 10z"/><path d="M10 43h44"/></svg>';
+  }
+  if (tag) cover.append(element('span', 'cover-tag', tag));
+  return cover;
+}
+
+// Recordings whose folders in the Members audio folder are still empty. Remove one once its audio is added.
+const comingSoon = [
+  { id: 'relaxation-long', type: 'Meditation', title: 'Relaxation', description: 'A longer, deeper guided relaxation for members.' },
+  { motif: 'dawn', type: 'Meditation', title: 'Morning Light Intention', description: 'A short practice to begin the day grounded and clear.' },
+  { motif: 'deep', type: 'Meditation', title: 'Soften Into Sleep', description: 'Let go of the day and ease gently toward rest.' },
+  { motif: 'mist', type: 'Course', title: 'Chakra Balance Journey', description: 'Explore each energy center with guided practices and reflections.' },
+  { motif: 'contour', type: 'Course', title: 'Calm for Anxious Days', description: 'Simple, repeatable tools for moments when anxiety rises.' },
+  { motif: 'release', type: 'Healing tool', title: 'Emotional Release Practice', description: "A guided way to notice, name, and let go of what you've been carrying." },
+];
+
+function comingSoonCards() {
+  if (!account.lessons.length) return [];
+  return comingSoon.map(item => {
+    const card = element('article', 'course-card is-soon');
+    const body = element('div', 'card-body');
+    body.append(element('span', 'card-meta', item.type), element('h3', 'card-title', item.title), element('p', 'card-description', item.description), element('span', 'soon-pill', 'Coming soon'));
+    const cover = item.motif ? element('div', `cover lib-cover lib-cover--${item.motif}`) : lessonCover(item);
+    if (item.motif) cover.setAttribute('aria-hidden', 'true');
+    card.append(cover, body);
+    return card;
+  });
+}
+
+// Full-length recordings from /media/Paid/, shown as cards beside the lessons.
+function recordingCards() {
+  return (account.memberAudio || []).map(item => {
+    const card = element('article', 'course-card');
+    const body = element('div', 'card-body');
+    const audio = element('audio', 'card-audio');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.src = item.file;
+    audio.setAttribute('aria-label', `Play ${item.title}, full length`);
+    const actions = element('div', 'card-actions');
+    const link = element('a', 'cta secondary', 'Download');
+    link.href = item.file;
+    link.setAttribute('download', item.name);
+    link.setAttribute('aria-label', `Download ${item.title}, full length (${item.size})`);
+    actions.append(link);
+    body.append(element('h3', 'card-title', item.title), element('p', 'card-meta', `Full length · ${item.minutes} min · Guided by Akhilesh`), audio, actions);
+    card.append(lessonCover(item, `${item.minutes} min`), body);
+    return card;
+  });
 }
 
 function showLesson(lesson) {
@@ -128,7 +202,7 @@ function showLesson(lesson) {
 
 function renderMemberAudio() {
   const items = account.memberAudio || [];
-  byId('member-audio').hidden = !items.length;
+  byId('member-audio').hidden = !items.length || account.lessons.length > 0;
   byId('member-audio-list').replaceChildren(...items.map(item => {
     const row = element('li', 'download-item member-audio-item');
     const info = element('div', 'member-audio-info');
@@ -271,6 +345,10 @@ byId('complete').onclick = event => void run(event.currentTarget, async () => {
 });
 
 void run(byId('auth-submit'), async () => {
+  try { await startPage(); } finally { byId('login').removeAttribute('data-checking'); }
+});
+
+async function startPage() {
   if (demo) {
     byId('login-demo-link').hidden = true;
     if (query.get('view') === 'library') {
@@ -300,4 +378,4 @@ void run(byId('auth-submit'), async () => {
   } else {
     byId('auth-copy').textContent = 'This browser does not support passkeys. A supported device can create an account.';
   }
-});
+}

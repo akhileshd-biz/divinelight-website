@@ -12,7 +12,7 @@ const liveStatuses = new Set(['active', 'trialing']);
 const billingStatuses = new Set(['active', 'trialing', 'past_due', 'unpaid', 'paused', 'incomplete']);
 const lessons = [
   { id: 'divine', title: 'Divine Light', ...divineLightDetails },
-  { id: 'sleep', title: 'Sleep', ...relaxDetails },
+  { id: 'sleep', title: 'Relax', ...relaxDetails },
 ];
 
 // Full-length recordings in /media/Paid/, shown in the members area to members and library owners.

@@ -12,26 +12,26 @@
 <meta name="theme-color" content="#F6F5F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Playfair+Display:wght@600&amp;family=Work+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;family=DM+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap">
 <style>
-:root{--ink:#272824;--ink-soft:#595A50;--paper:#F6F5F2;--card:#FFFFFF;--line:#E8E5DE;--rose:#3F4037;--rose-deep:#35362F;--rose-tint:#EEECE5;--sage:#B9C1A4;--sage-deep:#46483F;--sage-tint:#F0EEE7;--cream-dark:#282923;}
+:root{--ink:#272824;--ink-soft:#595A50;--paper:#F8F7FA;--card:#FFFFFF;--line:#E4DFE9;--rose:#3F4037;--rose-deep:#35362F;--rose-tint:#EEECE5;--sage:#B9C1A4;--sage-deep:#46483F;--sage-tint:#F0EEE7;--cream-dark:#282923;}
 *{box-sizing:border-box;}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;}
 h1,h2,h3,.serif{margin:0;color:var(--ink);}
 p{margin:0;}
 a{color:var(--rose-deep);text-decoration:none;}
 a:hover{color:var(--rose);}
 img,svg{display:block;max-width:100%;}
 .container{max-width:1080px;margin:0 auto;padding-inline:36px;}
-.eyebrow{font-family:'Work Sans',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:2px;font-family:'Work Sans',sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;cursor:pointer;min-height:44px;}
+.eyebrow{font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;cursor:pointer;min-height:44px;}
 .btn-primary{background:var(--rose);color:#fff;}
 .lotus-mark path{fill:none;stroke:var(--rose);stroke-width:2.4px;stroke-linejoin:round;}
 .site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 36px;border-bottom:1px solid var(--line);background:var(--paper);flex-wrap:wrap;gap:14px;}
 .brand{display:flex;align-items:center;gap:12px;}
 .brand-text{display:flex;flex-direction:column;line-height:1.1;}
-.brand-word{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--ink);}
-.brand-sub{font-family:'Work Sans',sans-serif;font-size:9px;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase;margin-top:3px;}
+.brand-word{font-family:'Newsreader',Georgia,serif;font-size:21px;font-weight:600;color:var(--ink);}
+.brand-sub{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase;margin-top:3px;}
 .nav-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
 .nav-links a{font-size:14.5px;color:var(--ink);font-weight:500;}
 .nav-links a.btn-primary{color:#FFFFFF;}
@@ -39,7 +39,7 @@ img,svg{display:block;max-width:100%;}
 .nav-links a.current{color:var(--rose-deep);}
 .site-footer{background:var(--cream-dark);color:#EEECE5;padding:52px 36px 110px;}
 .footer-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12);}
-.footer-heading{font-family:'Work Sans',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#E8DFC4;margin-bottom:14px;font-weight:600;}
+.footer-heading{font-family:'DM Sans',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#E8DFC4;margin-bottom:14px;font-weight:600;}
 .footer-links{display:flex;flex-direction:column;gap:9px;}
 .footer-links a{color:#EEECE5;font-size:14.5px;}
 .footer-bottom{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-top:22px;font-size:12.5px;color:#C2BDB1;}
@@ -51,13 +51,14 @@ img,svg{display:block;max-width:100%;}
 .section{padding:56px 36px;}
 .svc-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:24px 26px;display:flex;flex-direction:column;gap:8px;height:100%;}
 .svc-card:hover{border-color:var(--rose);}
-.svc-card .name{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--ink);}
+.svc-card .name{font-family:'Newsreader',Georgia,serif;font-size:21px;color:var(--ink);}
 .svc-card .desc{font-size:14.5px;color:var(--ink-soft);flex:1;}
 .svc-card .meta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--rose-deep);font-weight:600;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;}
 .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px;}
 .tag-new{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sage-deep);background:var(--sage-tint);padding:2px 8px;border-radius:10px;}
 </style>
 <link rel="stylesheet" href="/assets/site.css">
+<style>@view-transition { navigation: none; }</style>
 <link rel="stylesheet" href="/assets/members.css">
 <script src="/assets/site.js" defer></script>
 <script type="module" src="/assets/members.js"></script>
@@ -80,7 +81,7 @@ img,svg{display:block;max-width:100%;}
 <div class="shell">
 <main>
 <p class="member-status" id="status" role="status" hidden></p>
-<section class="login" id="login">
+<section class="login" id="login" data-checking>
 <div class="login-art">
   <p>Let’s walk toward the divine light together.</p>
 </div>

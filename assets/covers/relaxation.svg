@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <!-- Relaxation: soft hills at dusk, a low sun, slow clouds. Rest for the whole body. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C6884"/><stop offset=".65" stop-color="#D2AFA8"/><stop offset="1" stop-color="#EBCDA8"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FBEBC9" stop-opacity=".7"/><stop offset="1" stop-color="#FBEBC9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <circle cx="250" cy="168" r="80" fill="url(#glow)"/>
+  <circle cx="250" cy="168" r="30" fill="#F8E2B8"/>
+  <g fill="#F8EEE6" opacity=".55">
+    <rect x="58" y="72" width="96" height="10" rx="5"/><rect x="84" y="88" width="64" height="8" rx="4"/>
+    <rect x="262" y="58" width="80" height="9" rx="4.5"/><rect x="286" y="73" width="48" height="7" rx="3.5"/>
+  </g>
+  <path d="M0 196 C70 160 140 168 210 188 C270 204 330 176 400 170 L400 300 L0 300 Z" fill="#8A6F8C"/>
+  <path d="M0 230 C90 200 170 206 240 222 C300 236 350 222 400 214 L400 300 L0 300 Z" fill="#6B5571"/>
+  <path d="M0 268 C100 246 200 250 280 262 C330 270 370 266 400 260 L400 300 L0 300 Z" fill="#4E3F5A"/>
+  <g stroke="#4E3F5A" stroke-linecap="round" fill="none">
+    <path d="M96 206v-40" stroke-width="2.4"/>
+  </g>
+  <g fill="#5B4767"><circle cx="96" cy="160" r="15"/><circle cx="84" cy="170" r="11"/><circle cx="108" cy="170" r="11"/></g>
+  <g stroke="#F8E2B8" stroke-width="1.2" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M168 120 q8 -6 16 0 q8 -6 16 0"/><path d="M206 104 q6 -5 12 0 q6 -5 12 0"/>
+  </g>
+</svg>
