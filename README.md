@@ -3,7 +3,7 @@
 The website for Divine Light Healing and Life Coaching:
 https://divinelighthealing-lifecoach.com
 
-This is a plain HTML and CSS site. It has no build step, framework or packages.
+The pages are plain HTML and CSS. Netlify runs a small build (`scripts/build.sh`) that copies the web files into `_site`, and the members area uses Netlify Functions. Start with `CLAUDE.md` for a quick map.
 
 ## What's where
 
@@ -19,7 +19,7 @@ This is a plain HTML and CSS site. It has no build step, framework or packages.
 | `library.html` | The meditation and course library (browse, filter) |
 | `library-relax.html` | Lesson page for the "Relax" meditation, with the audio player |
 | `assets/library.css`, `assets/library.js` | Library styles, filters and the audio player |
-| `media/` | Library audio. `media/Free/` holds short versions, `media/Paid/` long versions, plus `relax.mp3`. All are public on the site; "Paid" is only how the files are grouped. |
+| `media/` | Library audio. `media/Free/` holds short versions, `media/Paid/` long versions, plus `relax.mp3`. `media/Free/` is public. `media/Paid/` is for members only: an edge function (`netlify/edge-functions/paid-media.js`) checks membership before serving it. |
 | `raw audio files/` | Original recordings before editing. Ignored by Git. |
 | `scripts/build.sh`, `netlify.toml` | Netlify build: copies only website files, then downloads the audio |
 | `scripts/audio-sources.txt` | Which audio files to download from Google Drive at build time |
@@ -35,7 +35,7 @@ This is a plain HTML and CSS site. It has no build step, framework or packages.
 
 ## Library audio
 
-- Library audio is **free and public** (Akhilesh decided this on 2026-11-17). It is served from `/media/` on the website.
+- Short versions in `media/Free/` are **free and public**. Long versions in `media/Paid/` are **for members only** (locked in pull request #22). Both are served from `/media/` on the website.
 - Edited MP3s are committed to Git (each must stay under 100 MB): short versions in `media/Free/`, long versions in `media/Paid/`, and `media/relax.mp3`.
 - To add a new recording: put the raw file in `raw audio files/`, make the edited MP3 (soft reverb, even volume at about -20 LUFS), save it in `media/Free/` or `media/Paid/`, then add a lesson page, a Library card, a `downloads` entry in `netlify/functions/membership.mjs` and a sitemap line.
 - `scripts/audio-sources.txt` can still fetch a file from Google Drive at build time if it is missing from `media/`. Each Drive file must be shared as "Anyone with the link can view".
@@ -59,7 +59,7 @@ GitHub Actions runs the membership smoke test on pull requests and pushes to mai
 ## Rules
 
 - Never put passwords, API keys or Stripe secret keys (`sk_live_...`, `sk_test_...`) in any file or commit. Secrets go in Netlify environment variables only.
-- This repository is private. Don't share its contents.
+- This repository is **public** on GitHub, so anyone can read every file here, including the owner notes. Never commit anything private.
 
 ## Member library
 
